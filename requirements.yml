@@ -1,5 +1,5 @@
 ---
-- role: bradfordwagner.golang
+- src: bradfordwagner.golang
   version: 1.0.4
-- role: andrewrothstein.goreleaser
+- src: andrewrothstein.goreleaser
   version: v2.2.47
