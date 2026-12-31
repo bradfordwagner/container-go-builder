@@ -7,7 +7,9 @@ ARG GO_VERSION
 COPY . /src
 WORKDIR /src
 
-RUN ansible-galaxy install -r requirements.yml \
+# the upstream's apt index can be stale, and its .debs then 404
+RUN apt-get update \
+ && ansible-galaxy install -r requirements.yml \
  && ansible-playbook playbook.yml -e go_version=${GO_VERSION} \
  && goreleaser --version \
  && rm -rf /src
